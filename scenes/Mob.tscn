@@ -1,3 +1,71 @@
-[gd_scene format=3 uid="uid://dq531cc20gq1s"]
+[gd_scene load_steps=10 format=3 uid="uid://dq531cc20gq1s"]
 
-[node name="Mob" type="Node2D"]
+[ext_resource type="Script" uid="uid://bxyantpy7qqym" path="res://scripts/mob.gd" id="1_e5eql"]
+[ext_resource type="Texture2D" uid="uid://bwstkcm1tso7w" path="res://assets/sprites/enemyFlyingAlt_1.png" id="2_l00qg"]
+[ext_resource type="Texture2D" uid="uid://dwoajrwk3etm2" path="res://assets/sprites/enemyFlyingAlt_2.png" id="3_igqow"]
+[ext_resource type="Texture2D" uid="uid://bg85xfcsk6ehi" path="res://assets/sprites/enemySwimming_1.png" id="4_36gnr"]
+[ext_resource type="Texture2D" uid="uid://bcc3jj1qq7tn7" path="res://assets/sprites/enemySwimming_2.png" id="5_uoj7a"]
+[ext_resource type="Texture2D" uid="uid://brw44tn10pqoe" path="res://assets/sprites/enemyWalking_1.png" id="6_tbe8m"]
+[ext_resource type="Texture2D" uid="uid://dvsoixuda27id" path="res://assets/sprites/enemyWalking_2.png" id="7_xhrtx"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k85i5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_l00qg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_igqow")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_36gnr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_uoj7a")
+}],
+"loop": true,
+"name": &"swim",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_tbe8m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_xhrtx")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 3.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0uf52"]
+radius = 34.0
+height = 80.0
+
+[node name="mob" type="RigidBody2D"]
+collision_mask = 0
+gravity_scale = 0.0
+script = ExtResource("1_e5eql")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.75, 0.75)
+sprite_frames = SubResource("SpriteFrames_k85i5")
+animation = &"fly"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2, 1)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_0uf52")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(6, 0)
+rect = Rect2(-40, -30, 75, 60)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
