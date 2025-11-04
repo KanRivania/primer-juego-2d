@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b1w1eexgiojdc"
+path="res://.godot/imported/toby fox - UNDERTALE Soundtrack - 999 MEGALOVANIA.mp3-6371c87aed8c3036dc11b925fff4643f.mp3str"
+
+[deps]
+
+source_file="res://assets/music/toby fox - UNDERTALE Soundtrack - 999 MEGALOVANIA.mp3"
+dest_files=["res://.godot/imported/toby fox - UNDERTALE Soundtrack - 999 MEGALOVANIA.mp3-6371c87aed8c3036dc11b925fff4643f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

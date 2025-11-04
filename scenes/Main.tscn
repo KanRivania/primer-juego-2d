@@ -1,8 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://bpsb8tjflic5w"]
+[gd_scene load_steps=8 format=3 uid="uid://bpsb8tjflic5w"]
 
 [ext_resource type="Script" uid="uid://x0bgplomfe64" path="res://scripts/main.gd" id="1_elqb8"]
 [ext_resource type="PackedScene" uid="uid://dq531cc20gq1s" path="res://scenes/Mob.tscn" id="2_0bbpv"]
 [ext_resource type="PackedScene" uid="uid://jrh4clulxg4g" path="res://scenes/Player.tscn" id="3_rarhs"]
+[ext_resource type="PackedScene" uid="uid://d10rh0gq34fa2" path="res://scenes/HUD.tscn" id="4_rarhs"]
+[ext_resource type="AudioStream" uid="uid://b1w1eexgiojdc" path="res://assets/music/toby fox - UNDERTALE Soundtrack - 999 MEGALOVANIA.mp3" id="5_vcsgt"]
+[ext_resource type="AudioStream" uid="uid://bivr8o6d8se1a" path="res://assets/music/03 Die 1.mp3" id="6_c01mt"]
 
 [sub_resource type="Curve2D" id="Curve2D_rvslj"]
 _data = {
@@ -37,7 +40,18 @@ curve = SubResource("Curve2D_rvslj")
 position = Vector2(-1, 4)
 rotation = -0.014643304
 
+[node name="HUD" parent="." instance=ExtResource("4_rarhs")]
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_vcsgt")
+volume_db = -1.0
+autoplay = true
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_c01mt")
+
 [connection signal="hit" from="Player" to="." method="_on_player_hit"]
 [connection signal="timeout" from="MobTimer" to="." method="_on_mobtimer_timeout"]
 [connection signal="timeout" from="ScoreTimer" to="." method="_on_scoretimer_timeout"]
 [connection signal="timeout" from="StartTimer" to="." method="_on_starttimer_timeout"]
+[connection signal="start_game" from="HUD" to="." method="new_game"]
